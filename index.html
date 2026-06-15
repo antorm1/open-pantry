@@ -1,0 +1,25 @@
+<template>
+  <div id="app"></div>
+</template>
+
+<script setup>
+import { createApp } from 'vue';
+import { createMemoryHistory, createRouter } from 'vue-router';
+import { createStore } from 'vuex';
+import Phaser from 'phaser';
+
+const gameScene = {
+  key: 'GameScene',
+  create() {
+    this.add.text(400, 300, 'Phaser loaded', { fontSize: '32px', color: '#fff' });
+  }
+};
+
+new Phaser.Game({
+  type: Phaser.AUTO,
+  width: 800,
+  height: 600,
+  scene: gameScene
+});
+
+</script>
